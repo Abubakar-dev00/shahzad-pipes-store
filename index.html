@@ -124,7 +124,7 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s300);margin-top:var(--s500)}
 .proof{display:flex;align-items:center;gap:var(--s75)}
 .proof .stars{color:var(--gold);display:flex;gap:var(--s25);font-size:16px}
-.rig{position:relative;width:112%;max-width:720px;margin-left:auto;margin-right:-6%;transition:transform .5s var(--ease)}
+.rig{position:relative;width:100%;max-width:680px;margin-left:auto;transition:transform .5s var(--ease)}
 .rig svg{display:block;width:100%;height:auto;overflow:visible}
 .rig .draw{transition:stroke-dashoffset 1.6s var(--ease)}
 .rig .part{opacity:0;transform:translateY(-16px);transform-box:fill-box;transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -139,6 +139,7 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
 .pin{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:9999px;background:var(--gold);box-shadow:0 0 0 4px rgba(227,188,58,.2);opacity:0;transition:opacity .6s var(--ease)}
 .rig.labels .pin{opacity:1}
 @media (max-width:560px){.tagl.opt,.pin.opt{display:none}}
+@media (min-width:1241px){.rig{width:108%;margin-right:-4%}}
 @media (min-width:761px) and (max-width:1240px){.hero h1{font-size:48px;line-height:48px}}
 @media (max-width:760px){.hero h1 br{display:none}}
 @media (max-width:960px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s600)}.rig{margin:0 auto;width:100%}}
