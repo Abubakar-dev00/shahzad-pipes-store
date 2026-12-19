@@ -97,21 +97,21 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
     <span class="title-3">Shahzad Pipes Store</span>
   </a>
   <ul class="body-5">
-    <li><a href="#products">Products</a></li>
-    <li><a href="#why">Why us</a></li>
-    <li><a href="#process">How it works</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#visit">Visit</a></li>
+    <li><a href="products/">Products</a></li>
+    <li><a href="why-us/">Why us</a></li>
+    <li><a href="how-it-works/">How it works</a></li>
+    <li><a href="faq/">FAQ</a></li>
+    <li><a href="visit/">Visit</a></li>
   </ul>
   <a class="btn btn-gold button-sm" href="https://wa.me/923224404010?text=Assalam%20o%20Alaikum%2C%20I%20need%20a%20rate%20for%3A" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>Get a price</a>
   <button class="toggle" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span></button>
 </nav>
 <div class="panel" id="panel" aria-hidden="true">
-  <a class="pl heading-4" href="#products">Products</a>
-  <a class="pl heading-4" href="#why">Why us</a>
-  <a class="pl heading-4" href="#process">How it works</a>
-  <a class="pl heading-4" href="#faq">FAQ</a>
-  <a class="pl heading-4" href="#visit">Visit the store</a>
+  <a class="pl heading-4" href="products/">Products</a>
+  <a class="pl heading-4" href="why-us/">Why us</a>
+  <a class="pl heading-4" href="how-it-works/">How it works</a>
+  <a class="pl heading-4" href="faq/">FAQ</a>
+  <a class="pl heading-4" href="visit/">Visit</a>
   <a class="btn btn-gold button-md" href="https://wa.me/923224404010?text=Assalam%20o%20Alaikum%2C%20I%20need%20a%20rate%20for%3A" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>Get a price on WhatsApp</a>
 </div>
 
@@ -254,7 +254,7 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
   <div class="wrap">
     <div class="head">
       <h2 id="prod-title" class="heading-3 m-heading-4 reveal">What you can pick up on Railway Road</h2>
-      <p class="body-3 muted reveal">Photos from our Google and Facebook pages. Ask on WhatsApp for sizes, schedules and current availability.</p>
+      <p class="body-3 muted reveal">Photos from our Google and Facebook pages. Ask on WhatsApp for sizes, schedules and current availability. <a class="gold" href="products/">See all products and the size chart</a></p>
     </div>
     <div class="grid">
       <article class="card wide reveal">
@@ -497,6 +497,10 @@ footer nav a:hover{color:var(--gold)}
     <a class="brand" href="#top"><svg viewBox="0 0 20 28" aria-hidden="true"><rect x="0" y="0" width="9" height="8" fill="#E3BC3A"/><rect x="10" y="10" width="9" height="8" fill="#E3BC3A"/><rect x="0" y="20" width="9" height="8" fill="#E3BC3A"/></svg><span class="title-3">Shahzad Pipes Store</span></a>
     <nav class="caption-2" aria-label="Footer">
       <a href="https://www.facebook.com/shahzadpipestore/" target="_blank" rel="noopener"><i class="ph ph-facebook-logo"></i> Facebook</a>
+      <a href="products/">Products</a>
+      <a href="how-it-works/">How it works</a>
+      <a href="faq/">FAQ</a>
+      <a href="visit/">Visit</a>
       <a href="privacy-policy/">Privacy policy</a>
       <a href="terms/">Terms</a>
     </nav>
@@ -548,8 +552,6 @@ document.querySelectorAll('.reveal, #steps').forEach((el,i)=>{ el.style.transiti
 /* Nav state, current section, mobile panel */
 const nav = document.getElementById('nav');
 const links = [...nav.querySelectorAll('ul a')];
-const secObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+e.target.id ? 'true':'false')); } }),{rootMargin:'-45% 0px -50% 0px'});
-['products','why','process','faq','visit'].forEach(id=>secObs.observe(document.getElementById(id)));
 const toggle = document.getElementById('toggle'), panel = document.getElementById('panel');
 const pls = [...panel.querySelectorAll('.pl')];
 const step = Math.min(60, Math.floor(400/pls.length));
