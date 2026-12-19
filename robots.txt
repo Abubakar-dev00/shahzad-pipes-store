@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abubakar-dev00.github.io/shahzad-pipes-store/sitemap.xml
