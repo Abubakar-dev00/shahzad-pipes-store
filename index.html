@@ -118,31 +118,32 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
 <!-- HERO -->
 <style>
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:calc(var(--s900) + var(--s400)) 0 var(--s800);overflow:hidden;background:var(--bg1)}
-#pipes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s700);align-items:center}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s700);align-items:center}
 .hero h1{max-width:680px;margin-top:var(--s300);background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{max-width:680px;margin-top:var(--s300)}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s300);margin-top:var(--s500)}
 .proof{display:flex;align-items:center;gap:var(--s75)}
 .proof .stars{color:var(--gold);display:flex;gap:var(--s25);font-size:16px}
-.frame{position:relative;padding:var(--s75);border-radius:24px;border:1px solid rgba(227,188,58,.25);background:var(--bg2);transition:transform .5s var(--ease);transform-style:preserve-3d}
-.frame .img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
-.frame img{width:100%;height:100%;object-fit:cover}
-.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold);opacity:.7;box-shadow:0 0 12px var(--gold);animation:scan 4.8s var(--ease) infinite}
-@keyframes scan{0%{transform:translateY(0)}50%{transform:translateY(calc(var(--h,400px) - 2px))}100%{transform:translateY(0)}}
-.hud{position:absolute;display:flex;align-items:center;gap:var(--s75);padding:var(--s75) var(--s100);border-radius:12px;background:rgba(19,18,9,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
-.hud i{color:var(--gold);font-size:20px}
-.hud.a{left:calc(var(--s400) * -1);top:var(--s600)}
-.hud.b{right:calc(var(--s300) * -1);bottom:var(--s600)}
-.corner{position:absolute;width:24px;height:24px;border-color:var(--gold);border-style:solid;border-width:0}
-.corner.tl{top:var(--s200);left:var(--s200);border-top-width:2px;border-left-width:2px}
-.corner.br{bottom:var(--s200);right:var(--s200);border-bottom-width:2px;border-right-width:2px}
+.rig{position:relative;width:112%;max-width:720px;margin-left:auto;margin-right:-6%;transition:transform .5s var(--ease)}
+.rig svg{display:block;width:100%;height:auto;overflow:visible}
+.rig .draw{transition:stroke-dashoffset 1.6s var(--ease)}
+.rig .part{opacity:0;transform:translateY(-16px);transform-box:fill-box;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rig.on .part{opacity:1;transform:none}
+.rig .flow{opacity:0;transition:opacity .8s var(--ease)}
+.rig.flowing .flow{opacity:1}
+.tagl{position:absolute;display:flex;align-items:center;gap:var(--s75);padding:var(--s50) var(--s100);border-radius:8px;background:rgba(19,18,9,.86);border:1px solid rgba(227,188,58,.3);white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px)) translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.tagl::after{content:"";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:rgba(227,188,58,.6)}
+.tagl b{color:var(--gold);font-weight:600}
+.rig.labels .tagl{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
+.tagl.below{transform:translate(-50%,20px)}.rig.labels .tagl.below{transform:translate(-50%,12px)}.tagl.below::after{bottom:auto;top:-8px}
+.pin{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:9999px;background:var(--gold);box-shadow:0 0 0 4px rgba(227,188,58,.2);opacity:0;transition:opacity .6s var(--ease)}
+.rig.labels .pin{opacity:1}
+@media (max-width:560px){.tagl.opt,.pin.opt{display:none}}
 @media (min-width:761px) and (max-width:1240px){.hero h1{font-size:48px;line-height:48px}}
 @media (max-width:760px){.hero h1 br{display:none}}
-@media (max-width:960px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s600)}.hud.a{left:var(--s200)}.hud.b{right:var(--s200)}}
+@media (max-width:960px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s600)}.rig{margin:0 auto;width:100%}}
 </style>
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <canvas id="pipes" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="chip caption-4 reveal"><span class="dot"></span><span id="status">99 Railway Road, Lahore · Open Monday to Saturday</span></span>
@@ -154,12 +155,8 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance;letter-spacing:-0.02em}
       </div>
     </div>
     <div class="reveal">
-      <div class="frame" id="tilt">
-        <div class="img media"><img src="images/flanged-blue-pipes.jpg" alt="Blue coated flanged MS pipes stacked in the Shahzad Pipes Store yard" width="952" height="714" fetchpriority="high"><span class="scan" id="scan"></span><span class="corner tl"></span><span class="corner br"></span></div>
-        <div class="hud a"><i class="ph ph-ruler"></i><div><div class="caption-3">½ inch to 24 inch</div><div class="caption-5 muted">MS pipe range</div></div></div>
-        <div class="hud b"><i class="ph ph-seal-check"></i><div><div class="caption-3">Seamless and ERW</div><div class="caption-5 muted">Pipe, fittings, valves</div></div></div>
-      </div>
-    </div>
+      <div class="rig" id="rig" role="img" aria-label="Animated pipeline of MS pipe, flanges, a long radius elbow, a gate valve and a pressure gauge, the products sold at Shahzad Pipes Store"></div>
+        </div>
   </div>
 </section>
 
@@ -584,16 +581,6 @@ const countObs = new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
 
-/* Hero tilt */
-const tilt = document.getElementById('tilt');
-if(!reduce && matchMedia('(pointer:fine)').matches){
-  tilt.parentElement.addEventListener('pointermove',e=>{ const r=tilt.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; tilt.style.transform=`perspective(1200px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`; });
-  tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='');
-}
-const scan = document.getElementById('scan');
-const sizeScan = ()=>scan.style.setProperty('--h', scan.parentElement.clientHeight+'px');
-sizeScan(); addEventListener('resize',sizeScan);
-
 /* Gallery controls */
 const gal = document.getElementById('gal');
 const move = dir=>{ const f=gal.querySelector('figure'); gal.scrollBy({left:dir*(f.clientWidth+16),behavior:reduce?'auto':'smooth'}); };
@@ -617,48 +604,132 @@ form.addEventListener('submit',e=>{
   done.classList.add('show');
 });
 
-/* Hero canvas: looking down a steel line, flange rings flow toward the viewer */
-const cv = document.getElementById('pipes'), ctx = cv.getContext('2d');
-let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),vx=0,vy=0,tvx=0,tvy=0,rings=[],dust=[],spin=0;
-const NR=22, GOLD='227,188,58';
-const build = ()=>{
-  const r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-  rings=Array.from({length:NR},(_,i)=>({z:i/NR, bolts:[8,12,16][i%3], rot:i*0.37}));
-  let seed=11; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  dust=Array.from({length:W<760?50:110},()=>({a:rnd()*Math.PI*2, d:0.15+rnd()*0.85, z:rnd(), s:0.6+rnd()*1.4}));
+/* Hero: an isometric pipeline built from the products sold in the store */
+const rig = document.getElementById('rig');
+const NS='http://www.w3.org/2000/svg', U=34, R=0.42, D=R*2*U;
+const P=([x,y,z])=>[(x-y)*0.866*U,(x+y)*0.5*U-z*U];
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k);
+const norm=a=>{const l=Math.hypot(...a);return mul(a,1/l);};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+/* sample a route with rounded elbows */
+const route=(pts,rad=0.9)=>{
+  const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){
+    const p=pts[i], prev=pts[i-1], dirIn=norm(sub(p,prev));
+    if(i<pts.length-1){
+      const dirOut=norm(sub(pts[i+1],p)), S=sub(p,mul(dirIn,rad)), C=add(S,mul(dirOut,rad));
+      out.push(S);
+      for(let k=1;k<=10;k++){ const t=k/10*Math.PI/2; out.push(add(C,add(mul(dirOut,-rad*Math.cos(t)),mul(dirIn,rad*Math.sin(t))))); }
+    } else out.push(p);
+  }
+  return out;
 };
-const center=()=>{ const mobile=W<960; return [mobile?W*0.5:W*0.74, mobile?H*0.78:H*0.52]; };
-addEventListener('pointermove',e=>{ if(reduce) return; tvx=(e.clientX/innerWidth-.5)*40; tvy=(e.clientY/innerHeight-.5)*30; },{passive:true});
-const draw = dt=>{
-  ctx.clearRect(0,0,W,H);
-  vx+=(tvx-vx)*Math.min(1,dt*3); vy+=(tvy-vy)*Math.min(1,dt*3);
-  const [cx0,cy0]=center(), cx=cx0+vx, cy=cy0+vy, R=Math.max(W,H)*0.9;
-  spin+=dt*0.05;
-  /* faint seam lines from the vanishing point */
-  ctx.lineWidth=1;
-  for(let i=0;i<36;i++){ const ang=i/36*Math.PI*2+spin*0.3; ctx.strokeStyle=`rgba(${GOLD},${i%3?0.025:0.06})`; ctx.beginPath(); ctx.moveTo(cx+Math.cos(ang)*8,cy+Math.sin(ang)*8); ctx.lineTo(cx+Math.cos(ang)*R*1.6,cy+Math.sin(ang)*R*1.6); ctx.stroke(); }
-  /* flange rings, far to near */
-  rings.forEach(g=>{ g.z-=dt*0.045; if(g.z<=0) g.z+=1; });
-  [...rings].sort((p,q)=>q.z-p.z).forEach(g=>{
-    const z=g.z, pz=0.04+z*z*1.6, rad=R*0.06/pz;
-    if(rad<4||rad>R*2.2) return;
-    const fade=Math.max(0,1-rad/(R*0.85)), alpha=Math.min(1,z*6)*fade*0.6;
-    const sx=cx+vx*(1-z)*1.5, sy=cy+vy*(1-z)*1.5;
-    ctx.strokeStyle=`rgba(${GOLD},${alpha})`; ctx.lineWidth=Math.min(2,Math.max(0.6,rad*0.006));
-    ctx.beginPath(); ctx.arc(sx,sy,rad,0,Math.PI*2); ctx.stroke();
-    ctx.strokeStyle=`rgba(255,255,255,${alpha*0.25})`; ctx.lineWidth=Math.max(0.5,rad*0.004);
-    ctx.beginPath(); ctx.arc(sx,sy,rad*0.86,0,Math.PI*2); ctx.stroke();
-    ctx.fillStyle=`rgba(${GOLD},${alpha*0.9})`;
-    const br=rad*0.93, bs=Math.min(2.4,Math.max(0.8,rad*0.01));
-    for(let k=0;k<g.bolts;k++){ const ang=k/g.bolts*Math.PI*2+g.rot+spin; ctx.beginPath(); ctx.arc(sx+Math.cos(ang)*br,sy+Math.sin(ang)*br,bs,0,Math.PI*2); ctx.fill(); }
+const d2=pts=>pts.map((q,i)=>{const [x,y]=P(q);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ');
+const ring=(c,axis,r,n=36,rot=0)=>{ const a=norm(axis), ref=Math.abs(a[2])>.9?[1,0,0]:[0,0,1], u=norm(cross(a,ref)), v=cross(a,u);
+  return Array.from({length:n},(_,k)=>{const t=k/n*Math.PI*2+rot;return add(c,add(mul(u,r*Math.cos(t)),mul(v,r*Math.sin(t))));}); };
+const poly=pts=>d2(pts)+' Z';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e;};
+
+/* the network */
+const A=route([[-7,1,0],[1.6,1,0],[1.6,1,3.2],[1.6,-5,3.2]]);
+const B=route([[-2.4,1,0],[-2.4,-4.2,0]]);
+const C=route([[1.6,1,1.7],[2.7,1,1.7]],0.01);
+const svg=document.createElementNS(NS,'svg');
+const all=[...A,...B,[3.4,1,1.7],[-2.4,1,2.6],[-4.6,1,3]].map(P), floorZ=-1.3;
+const fl=[];
+const xs=[...all,...fl].map(p=>p[0]), ys=[...all,...fl].map(p=>p[1]);
+const vb=[Math.min(...xs)-30,Math.min(...ys)-70,Math.max(...xs)-Math.min(...xs)+60,Math.max(...ys)-Math.min(...ys)+150];
+svg.setAttribute('viewBox',vb.join(' ')); svg.setAttribute('aria-hidden','true'); rig.appendChild(svg);
+const defs=el('defs',{}); const f=el('filter',{id:'glow',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);
+el('feGaussianBlur',{stdDeviation:'3',result:'b'},f); const m=el('feMerge',{},f); el('feMergeNode',{in:'b'},m); el('feMergeNode',{in:'SourceGraphic'},m);
+
+/* floor grid and shadows */
+const g0=el('g',{});
+for(let x=-8;x<=4;x++) el('path',{d:d2([[x,-6,floorZ],[x,2.5,floorZ]]),stroke:'rgba(227,188,58,.07)','stroke-width':1,fill:'none'},g0);
+for(let y=-6;y<=2;y++) el('path',{d:d2([[-8,y,floorZ],[4,y,floorZ]]),stroke:'rgba(227,188,58,.07)','stroke-width':1,fill:'none'},g0);
+[A,B].forEach(r=>el('path',{d:d2(r.map(([x,y])=>[x,y,floorZ])),stroke:'rgba(0,0,0,.28)','stroke-width':D*0.9,'stroke-linecap':'round',fill:'none'},g0));
+
+/* pipe with metallic layers and gold flow */
+const draws=[], flows=[];
+const pipe=(pts,parent)=>{
+  const d=d2(pts), g=el('g',{},parent);
+  [['#0c0c0b',D+4,0,0],['#3d3c38',D,0,0],['#6f6d66',D*0.42,-D*0.10,-D*0.18],['#d9d6cc',D*0.09,-D*0.13,-D*0.26]].forEach(([c,w,dx,dy])=>{
+    const p=el('path',{d,stroke:c,'stroke-width':w,'stroke-linecap':'butt','stroke-linejoin':'round',fill:'none',transform:`translate(${dx} ${dy})`,class:'draw'},g); draws.push(p);
   });
-  /* dust drifting toward the viewer */
-  dust.forEach(p=>{ p.z-=dt*0.07; if(p.z<=0){p.z+=1;} const pz=0.04+p.z*p.z*1.6, rr=R*0.05*p.d/pz; if(rr>R*1.8) return;
-    const x=cx+Math.cos(p.a+spin)*rr, y=cy+Math.sin(p.a+spin)*rr, al=Math.min(1,p.z*5)*Math.min(1,(1-p.z)*2)*0.35;
-    ctx.fillStyle=`rgba(${GOLD},${al})`; const sz=Math.min(2.5,p.s*(1.2-p.z)); ctx.fillRect(x-sz/2,y-sz/2,sz,sz); });
+  const fp=el('path',{d,stroke:'#E3BC3A','stroke-width':3,'stroke-linecap':'round',fill:'none','stroke-dasharray':'8 30',filter:'url(#glow)',class:'flow'},g); flows.push(fp);
+  return g;
 };
-build(); addEventListener('resize',()=>{ build(); if(reduce) draw(0); });
-let heroVisible=true; new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(cv);
+const flange=(c,axis,parent,big=0.72)=>{
+  const g=el('g',{class:'part'},parent), a=norm(axis), t=mul(a,0.12);
+  el('path',{d:poly(ring(sub(c,t),axis,big)),fill:'#1a1a18',stroke:'#7a6420','stroke-width':1.2},g);
+  el('path',{d:poly(ring(add(c,t),axis,big)),fill:'#2c2b27',stroke:'#E3BC3A','stroke-width':1.6},g);
+  ring(add(c,t),axis,0.6,8,0.2).forEach(q=>{const [x,y]=P(q);el('circle',{cx:x,cy:y,r:2.6,fill:'#E3BC3A'},g);});
+  return g;
+};
+const endcap=(c,axis,parent)=>{ el('path',{d:poly(ring(c,axis,R*0.98)),fill:'#0a0a09',stroke:'#8a8880','stroke-width':1.5},parent); el('path',{d:poly(ring(c,axis,R*0.72)),fill:'#000'},parent); };
+
+const gB=el('g',{}), gA=el('g',{}), gF=el('g',{});
+pipe(B,gB); flange([-2.4,-3.9,0],[0,1,0],gB); endcap([-2.4,-4.2,0],[0,1,0],gB);
+pipe(A,gA); pipe(C,gA);
+flange([-6.7,1,0],[1,0,0],gF); flange([-5.35,1,0],[1,0,0],gF); flange([-3.85,1,0],[1,0,0],gF); flange([-1.3,1,0],[1,0,0],gF);
+flange([1.6,-4.7,3.2],[0,1,0],gF); flange([1.6,-1.6,3.2],[0,1,0],gF);
+endcap([-7,1,0],[1,0,0],gF);
+
+/* gate valve with turning handwheel */
+const gV=el('g',{class:'part'}); const vc=[-4.6,1,0];
+const body=[...ring(add(vc,[0,0,-0.45]),[0,0,1],0.62,36),...ring(add(vc,[0,0,0.95]),[0,0,1],0.62,36)].map(P);
+const bx=body.map(p=>p[0]), lo=P(add(vc,[0,0,-0.45])), hi=P(add(vc,[0,0,0.95]));
+el('path',{d:`M${Math.min(...bx)} ${hi[1]} L${Math.min(...bx)} ${lo[1]} A ${(Math.max(...bx)-Math.min(...bx))/2} ${(Math.max(...bx)-Math.min(...bx))/4} 0 0 0 ${Math.max(...bx)} ${lo[1]} L${Math.max(...bx)} ${hi[1]} Z`,fill:'#4a4842',stroke:'#0c0c0b','stroke-width':2},gV);
+el('path',{d:poly(ring(add(vc,[0,0,0.95]),[0,0,1],0.62)),fill:'#5f5d56',stroke:'#E3BC3A','stroke-width':1.6},gV);
+el('path',{d:d2([add(vc,[0,0,0.95]),add(vc,[0,0,1.9])]),stroke:'#3d3c38','stroke-width':16,fill:'none'},gV);
+el('path',{d:d2([add(vc,[0,0,0.95]),add(vc,[0,0,1.9])]),stroke:'#8a8880','stroke-width':4,fill:'none',transform:'translate(-3 0)'},gV);
+el('path',{d:d2([add(vc,[0,0,1.9]),add(vc,[0,0,2.75])]),stroke:'#cfccc2','stroke-width':3,fill:'none'},gV);
+const wheelC=add(vc,[0,0,2.5]);
+el('path',{d:poly(ring(wheelC,[0,0,1],0.95,48)),fill:'none',stroke:'#0c0c0b','stroke-width':9},gV);
+el('path',{d:poly(ring(wheelC,[0,0,1],0.95,48)),fill:'none',stroke:'#E3BC3A','stroke-width':6},gV);
+const spokes=el('path',{d:'',stroke:'#E3BC3A','stroke-width':4,'stroke-linecap':'round',fill:'none'},gV);
+const [hx,hy]=P(wheelC); el('circle',{cx:hx,cy:hy,r:6,fill:'#E3BC3A'},gV);
+
+/* pressure gauge on the riser */
+const gG=el('g',{class:'part'}); const gc=[3.0,1,1.7];
+el('path',{d:poly(ring(gc,[1,0,0],0.62,40)),fill:'#0c0c0b',stroke:'#cfccc2','stroke-width':3},gG);
+el('path',{d:poly(ring(add(gc,[0.05,0,0]),[1,0,0],0.52,40)),fill:'#131209',stroke:'#E3BC3A','stroke-width':1},gG);
+const tick=(a,r)=>add(gc,add([0.06,0,0],add(mul([0,-1,0],r*Math.cos(a)),mul([0,0,1],r*Math.sin(a)))));
+for(let k=0;k<=10;k++){ const a=Math.PI*(1.25-k*0.15); el('path',{d:d2([tick(a,0.4),tick(a,0.48)]),stroke:k>7?'#E3BC3A':'#8a8880','stroke-width':1.4},gG); }
+const needle=el('path',{d:'',stroke:'#E3BC3A','stroke-width':2.2,'stroke-linecap':'round'},gG);
+
+/* labels */
+const labels=[
+  {p:[1.6,-3.1,3.65],t:'<b>MS pipe</b> ½ to 24 inch'},
+  {p:[-4.6,1,3.55],t:'<b>Gate valve</b>'},
+  {p:[1.6,1,-0.45],t:'<b>Long radius elbow</b>',opt:1,below:1},
+  {p:[-1.3,1,-0.75],t:'<b>MS flange</b>',opt:1,below:1},
+  {p:[3.0,1,2.45],t:'<b>Pressure gauge</b>',opt:1}
+];
+labels.forEach(l=>{ const [x,y]=P(l.p); const lx=(x-vb[0])/vb[2]*100, ly=(y-vb[1])/vb[3]*100;
+  const t=document.createElement('span'); t.className='tagl caption-4'+(l.opt?' opt':'')+(l.below?' below':''); t.innerHTML=l.t; t.style.left=lx+'%'; t.style.top=ly+'%'; rig.appendChild(t);
+  const pn=document.createElement('span'); pn.className='pin'+(l.opt?' opt':''); pn.style.left=lx+'%'; pn.style.top=ly+'%'; rig.appendChild(pn); });
+
+/* assemble: pipes draw in, then fittings drop in, then flow and labels */
+draws.forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=reduce?0:L; });
+const parts=[...gF.children,gV,gG]; parts.forEach((g,i)=>g.style.transitionDelay=reduce?'0ms':`${900+i*70}ms`);
+const start=()=>{ draws.forEach((p,i)=>{p.style.transitionDelay=`${(i>>2)*250}ms`; p.style.strokeDashoffset=0;}); rig.classList.add('on'); setTimeout(()=>rig.classList.add('flowing'),reduce?0:1900); setTimeout(()=>rig.classList.add('labels'),reduce?0:2300); };
+requestAnimationFrame(()=>requestAnimationFrame(start));
+if(!reduce && matchMedia('(pointer:fine)').matches){
+  rig.parentElement.addEventListener('pointermove',e=>{ const r=rig.getBoundingClientRect(); rig.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*-10}px,${((e.clientY-r.top)/r.height-.5)*-10}px)`; });
+  rig.parentElement.addEventListener('pointerleave',()=>rig.style.transform='');
+}
+let wheelA=0, flowOff=0, clock=0;
+const draw = dt=>{
+  clock+=dt; wheelA+=dt*0.9; flowOff-=dt*60;
+  flows.forEach(f=>f.style.strokeDashoffset=flowOff);
+  const pts=[0,1,2].map(k=>ring(wheelC,[0,0,1],0.9,3,wheelA)[k]);
+  spokes.setAttribute('d',pts.map(q=>d2([wheelC,q])).join(' '));
+  const a=Math.PI*(0.62+0.08*Math.sin(clock*1.3)+0.03*Math.sin(clock*4.1));
+  needle.setAttribute('d',d2([add(gc,[0.08,0,0]),tick(a,0.42)]));
+};
+draw(0);
+let heroVisible=true; new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(rig);
 
 /* One rAF loop: ticker, canvas, tagline */
 let tagDirty=true;
